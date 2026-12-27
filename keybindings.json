@@ -1,0 +1,29 @@
+{
+	"pi.search.messages": { "add": ["mod+f"] },
+	"pi.files.browse": { "add": ["mod+shift+f"] },
+	"pi.coding.hide-sidebar": { "add": ["mod+[Space] b"] },
+	"pi.coding.show-sidebar": { "add": ["mod+[Space] b"] },
+	"pi.coding.new-session": { "add": ["mod+n"] },
+	"pi.chrome.home": { "add": ["mod+space h"] },
+	"pi.terminals.new": { "remove": ["mod+shift+t"] },
+	"pi.layout.close": { "remove": ["mod+; w"], "add": ["mod+[Space] x"] },
+	"pi.layout.focus-up": { "remove": ["mod+; up"], "add": ["mod+alt+up"] },
+	"pi.layout.focus-down": { "remove": ["mod+; down"], "add": ["mod+alt+down"] },
+	"pi.layout.focus-left": { "remove": ["mod+; left"], "add": ["mod+alt+left"] },
+	"pi.layout.focus-right": { "remove": ["mod+; right"], "add": ["mod+alt+right"] },
+	"pi.layout.split-down": { "remove": ["mod+; -"], "add": ["mod+alt+d"] },
+	"pi.layout.split-right": { "remove": ["mod+; \\"], "add": ["mod+alt+r"] },
+	"pi.layout.tab": {
+		"remove": ["mod+; 1", "mod+; 2", "mod+; 3", "mod+; 4", "mod+; 5", "mod+; 6", "mod+; 7", "mod+; 8", "mod+; 9"],
+		"add": [
+			{ "key": "alt+1", "args": 1 },
+			{ "key": "alt+2", "args": 2 },
+			{ "key": "alt+3", "args": 3 },
+			{ "key": "alt+4", "args": 4 },
+			{ "key": "alt+5", "args": 5 },
+			{ "key": "alt+6", "args": 6 }
+		]
+	},
+	"session.side-chat.ask": { "add": ["mod+space s"] },
+	"session.tree.open": { "add": ["mod+space t"] }
+}

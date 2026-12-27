@@ -1,0 +1,36 @@
+# pi-roam-setup
+
+This repository copies my Pi Roam setup to another server: the plugins and the keyboard shortcuts.
+
+## Plugins
+
+| Plugin | Repository | Use | License |
+|---|---|---|---|
+| `karce.homepage` | [pi-roam-homepage](https://github.com/kanker2/pi-roam-homepage) | Home page with the projects, their sessions and their TODOs. | MIT |
+| `session.side-chat` | [pi-roam-side-chat](https://github.com/kanker2/pi-roam-side-chat) | Side questions in a floating window. | MIT |
+| `session.alerts` | [pi-roam-alerts](https://github.com/kanker2/pi-roam-alerts) (folder `plugin/`) | Web Push alerts. | MIT |
+| `session.tags` | [pi-roam-session-tags](https://github.com/kanker2/pi-roam-session-tags) | Colour tags on sessions, shared by all users who can open the session. | MIT |
+| `session.tree` | [pi-roam-session-navigation](https://github.com/kanker2/pi-roam-session-navigation) | Tree of the branches of a session. | None: the [original](https://github.com/Alexander01998/pi-roam-tree) has no license. |
+
+Each repository credits its original, if there is one.
+
+## Shortcuts
+
+[`keybindings.json`](keybindings.json) contains the shortcuts. `mod` is Cmd on a Mac and Ctrl on other systems. The file sets the default keys for all users of the server. The keys that a user sets in their own settings have priority.
+
+## Use on a new server
+
+You need Pi Roam 1.10.0 or later, and `git`.
+
+1. On the server, clone this repository:
+
+   ```sh
+   git clone https://github.com/kanker2/pi-roam-setup.git ~/repos/pi-roam-setup
+   ```
+
+2. In Pi Roam, start a session in that folder. The agent finds the two skills in `.agents/skills/`.
+3. Ask the agent to install the plugins (skill `install-pi-roam-plugins`).
+4. Ask the agent to configure the shortcuts (skill `configure-pi-roam-shortcuts`).
+5. On each device that must receive alerts, go to **Your settings → Alerts → Turn on**.
+
+On 2026-12-27, all five plugins installed on empty servers with Pi Roam 1.10.0 and 1.12.0 (Linux).
