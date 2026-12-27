@@ -60,3 +60,5 @@
 - 2026-12-27: The install skill clones each repository and installs the folder, not `git:` sources: `pi-roam-alerts` has no plugin at its root, and `git:` installs of `pi-roam-homepage` fail at random (`ENOTEMPTY`). Tested on empty servers with 1.10.0 and 1.12.0. The `@base-ui/react` build error did not occur.
 - 2026-12-27: Link `plugins-src/pi-roam-session-tags` in place of the old `plugins-src/pi-roam-tags`.
 - 2026-12-27: Add `AGENTS.md`, `DECISIONS.md` and `TODO.md` to the public repository, at the request of the user. The files are in `~/repos/pi-roam-setup`, and `~/Documents/pi-roam-setup` links to them. Remove the link `docs`: with it, the home page would show each task two times.
+- 2026-12-27: `session.tags`: the tag groups start folded, and a line separates them from the sessions below.
+- 2026-12-27: `session.tree`: the default view is "Messages" (user and Pi), also after "Clear filters".
