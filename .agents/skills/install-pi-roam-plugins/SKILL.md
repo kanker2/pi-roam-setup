@@ -41,7 +41,7 @@ done
 
 The warnings of `plugin check` are known and do not prevent the installation; an error does.
 
-`plugins-src/` is not in git. Keep it: Pi Roam loads the plugins from there. `karce.homepage` also shows the `TODO.md` files that it finds there.
+`plugins-src/` is not in git. Keep it: Pi Roam loads the plugins from there.
 
 ## Verify
 

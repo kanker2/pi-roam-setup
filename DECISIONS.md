@@ -1,0 +1,62 @@
+# Decisions
+
+- 2026-12-26: Install `side-chat` from a local clone, as one folder only.
+- 2026-12-26: Do not install `rcarmo.notify`. The user does not want an extra phone app.
+- 2026-12-26: Install `local.alerts` (Web Push, no extra app) from a local clone, as one folder only.
+- 2026-12-26: Set `FINISHED_AFTER_MS` to 10 s (default 30 s) as a local change in `alerts/plugin/contract.ts`. An update with `git pull` can cause a conflict on this line.
+- 2026-12-26: Add a white Pi logo as the notification `badge` (local change in `alerts/plugin/service-worker.ts`).
+- 2026-12-26: `side-chat` also reads the tool calls that are running (arguments and output tail), at each question. Local change in `src/live.ts`, `src/worker.ts` and `src/model.ts`.
+- 2026-12-26: Session navigation: install `vantuh.tags` and `ruter.conversation-nav`, each as one folder only. Options for branch tree and fork are not decided.
+- 2026-12-26: Add a minimal `package.json` in `vantuh/tags` (local file, not tracked), because `plugin check` fails without it.
+- 2026-12-26: Replace `ruter.conversation-nav` with `anarcher.session-outline`. Thus `pedroklein.tree` cannot be used with it: both replace the row below an answer.
+- 2026-12-26: Install `local.session-tree` for the branch tree. Its README states that AI wrote all of the plugin.
+- 2026-12-26: Move the note at the top of the `local.session-tree` README to its end (local change), because `plugin check` fails with it there.
+- 2026-12-26: Do not install a fork plugin for now. Pi Roam stays on 1.10.0.
+- 2026-12-27: Colours in the `local.session-tree` tree (local change): own prompts in logo blue, assistant in logo red, prompts of other users in logo yellow, tool calls dimmed. The entry filter does not change.
+- 2026-12-27: In the `local.session-tree` list, replace the role names with a colour legend at the bottom, and show the tags left of the text (local change).
+- 2026-12-27: `local.session-tree`: own prompts use the standard text colour, not logo blue.
+- 2026-12-27: `local.session-tree`: the legend and the prompts filter show the name of the viewer (local change).
+- 2026-12-27: `local.session-tree`: nodes of other users show their name in bold before the text (local change).
+- 2026-12-27: Commit the local `local.session-tree` changes on the branch `karce/tree-colours`.
+- 2026-12-27: Rename that branch to `feature/tree-ui` and merge it into local `main`. Start `feature/session-outline` in the `anarcher.session-outline` clone.
+- 2026-12-27: Push `main` and `feature/tree-ui` to the fork and delete `karce/tree-colours`. Continue on `feature/chat-outline` in the tree repository; remove `feature/session-outline`.
+- 2026-12-27: Keep `anarcher.session-outline` for outline and bookmarks. The other options found do not sync bookmarks, have no bookmarks, or need a newer Pi Roam.
+- 2026-12-27: Push `karce/tree-colours` to the public fork https://github.com/kanker2/pi-roam-tree (git remote `fork`).
+- 2026-12-27: `local.session-tree`: the node detail renders Markdown, the list removes the marks; tool steps and system prompts stay raw.
+- 2026-12-27: `local.session-tree`: the tree opens with only user prompts (option "User prompts"); the legend stays hidden until another view is selected. "Show current" selects the messages view.
+- 2026-12-27: `local.session-tree`: the views are All entries, Messages, User messages (default) and Branch tips. Remove "No tools" and "Labeled".
+- 2026-12-27: `local.session-tree`: add "Labeled" again, after "Branch tips".
+- 2026-12-27: `local.session-tree`: the panel opens in "Chat outline" mode (only the path to the current tip). A toggle selects "Full tree".
+- 2026-12-27: Commit the local changes of `side-chat`, `local.alerts` and `vantuh.tags` on `main` and push them to public forks `kanker2/pi-roam-plugins-{narumiruna,jan-bures,vantuh}` (git remote `fork`). Set `pull.rebase` in these clones, so `git pull` keeps the local commits on top of `origin`.
+- 2026-12-27: `local.session-tree`: new layout (search, count and refresh on top; controls below the list). Icons of Pi Roam replace the view dropdown. "Branch tips" and "Labeled" are switches that override the selected view.
+- 2026-12-27: Replace the three forks with repositories that contain only our plugin: `kanker2/pi-roam-side-chat` and `kanker2/pi-roam-alerts` (made with `git subtree split`, original credited in the README). No repository for `vantuh.tags`: the original has no license and the change is only a minimal `package.json`.
+- 2026-12-27: Push `feature/chat-outline` to the fork and merge it into `main`.
+- 2026-12-27: `local.session-tree`: in the full tree the current branch is never indented. Other branches are indented above its continuation, and folding a fork hides only those.
+- 2026-12-27: `local.session-tree`: rows follow time order and each branch has its own column (current branch leftmost). The legend names "Current branch".
+- 2026-12-27: Rename the GitHub fork `kanker2/pi-roam-tree` to `kanker2/session-navigation`. The plugin id and the local folder do not change.
+- 2026-12-27: Update the README and the changelog of `session-navigation` (the install address is now the fork) and push `main`.
+- 2026-12-27: `local.session-tree`: "Show current" keeps the selected view and only moves to the tip (or its closest entry shown). The time is left of the nodes; the legend is 11px.
+- 2026-12-27: `local.session-tree`: the "Labeled" switch is left of "Tips". "Tips" shows only in the full tree, and it goes off when the user returns to the outline.
+- 2026-12-27: `side-chat` opens as a floating window (button in the message box, or the command palette), as `local.session-tree` does, not as a pane. Closing the window discards the thread. Local change, not yet committed or published.
+- 2026-12-27: `side-chat` saves answered side chats on the server (per conversation, visible only to the person who asked, until deleted) and lists them in its window. The snapshot of the main conversation is not stored. Local change, not yet committed or published.
+- 2026-12-27: Commit and publish the floating window and the saved side chats of `side-chat` to `kanker2/pi-roam-side-chat`.
+- 2026-12-27: `local.session-tree`: the legend says "User". "Labeled", "Tips" and "Show current" have the legend size. "Show current" is above the switch, which has the label "Mode:".
+- 2026-12-27: `side-chat` has a model and thinking picker. Default: the chat model with the least thinking it has. The choice is kept only while the window is open. Not yet committed or published.
+- 2026-12-27: Publish the model and thinking picker of `side-chat` to `kanker2/pi-roam-side-chat`.
+- 2026-12-27: `local.session-tree`: a pin at the end of each row labels the entry. The view selector is 28px high, to match the switches. "Current branch" is second in the legend.
+- 2026-12-27: `local.session-tree`: branch tips are a dot inside a ring. Rename the fork to `kanker2/pi-roam-session-navigation` and push `main`.
+- 2026-12-27: `local.session-tree`: every view rings the end of each branch, also when the real tip is filtered out. "Tips" only filters.
+- 2026-12-27: Remove `anarcher.session-outline` (plugin and clone). Load `side-chat` and `local.alerts` from our repositories (`~/repos/pi-roam-side-chat`, `~/repos/pi-roam-alerts`) and delete the clones of the originals. This ends the `git subtree split` procedure. Rename the tree folder to `~/repos/pi-roam-session-navigation`.
+- 2026-12-27: Rename our plugins: `narumiruna.side-chat` to `session.side-chat`, `local.session-tree` to `session.tree`, `local.alerts` to `session.alerts`, `karce.projects-home` to `karce.homepage`. Data stored under the old names is not migrated.
+- 2026-12-27: Propose `session.side-chat` to pi-roam-directory and awesome-pi-roam-plugins. The repository of the user stays the source. `session.tree` waits: its upstream has no license.
+- 2026-12-27: Link `~/repos/pi-roam-setup/docs` to this folder, so that the home page shows the tasks of this `TODO.md` in the Pi Roam Setup project.
+- 2026-12-27: Put `karce.homepage` in git, in the private repository https://github.com/kanker2/pi-roam-homepage. The folder `~/Documents/pi-home-proyectos` stays the source that Pi Roam loads.
+- 2026-12-27: Make the repository `kanker2/pi-roam-homepage` public, with the MIT license.
+- 2026-12-27: Replace `vantuh.tags` with our own `session.tags` (`~/repos/pi-roam-session-tags`, public, MIT). Tags belong to the session and all users who can open it see them. The original has no license, so the code is new and the README credits the idea. Old tags are not migrated. The clone `~/repos/pi-roam-plugins-vantuh` stays on disk, not installed.
+- 2026-12-27: `session.tags`: users who can rename a session change its tags; only owners change the tag names.
+- 2026-12-27: `session.tags`: the tag groups in the sidebar fold. The state is per user and device, not shared. The **Tags…** item has its own icon.
+- 2026-12-27: Publish https://github.com/kanker2/pi-roam-setup (public) from `~/repos/pi-roam-setup`, to copy this setup to another Pi Roam server. It holds only the README, `keybindings.json` and two skills in `.agents/skills`. `docs` and `plugins-src` stay local (`.gitignore`), thus the soft links stay. No submodules.
+- 2026-12-27: The shortcuts go to the other server as `keybindings.json`, thus to all its users. The keys of three removed plugins are left out.
+- 2026-12-27: The install skill clones each repository and installs the folder, not `git:` sources: `pi-roam-alerts` has no plugin at its root, and `git:` installs of `pi-roam-homepage` fail at random (`ENOTEMPTY`). Tested on empty servers with 1.10.0 and 1.12.0. The `@base-ui/react` build error did not occur.
+- 2026-12-27: Link `plugins-src/pi-roam-session-tags` in place of the old `plugins-src/pi-roam-tags`.
+- 2026-12-27: Add `AGENTS.md`, `DECISIONS.md` and `TODO.md` to the public repository, at the request of the user. The files are in `~/repos/pi-roam-setup`, and `~/Documents/pi-roam-setup` links to them. Remove the link `docs`: with it, the home page would show each task two times.
