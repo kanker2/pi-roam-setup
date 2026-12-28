@@ -10,7 +10,7 @@ This repository copies my Pi Roam setup to another server: the plugins and the k
 | `session.side-chat` | [pi-roam-side-chat](https://github.com/kanker2/pi-roam-side-chat) | Side questions in a floating window. | MIT |
 | `session.alerts` | [pi-roam-alerts](https://github.com/kanker2/pi-roam-alerts) (folder `plugin/`) | Web Push alerts. | MIT |
 | `session.tags` | [pi-roam-session-tags](https://github.com/kanker2/pi-roam-session-tags) | Colour tags on sessions, shared by all users who can open the session. | MIT |
-| `session.tree` | [pi-roam-session-navigation](https://github.com/kanker2/pi-roam-session-navigation) | Tree of the branches of a session. | None: the [original](https://github.com/Alexander01998/pi-roam-tree) has no license. |
+| `session.tree` | [pi-roam-session-navigation](https://github.com/kanker2/pi-roam-session-navigation) | Tree of the branches of a session. | MIT |
 | `badlogic.automation` | [pi-roam-automation](https://github.com/badlogic/pi-roam-automation) (third party, not changed) | Wakes the agent of a session on a timer or one time. Needs Pi Roam 1.11.0 or later. | MIT |
 
 Each repository credits its original, if there is one.
