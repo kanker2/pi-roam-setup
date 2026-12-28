@@ -1,6 +1,6 @@
 ---
 name: install-pi-roam-plugins
-description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, badlogic.automation) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
+description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, badlogic.automation, pedroklein.ask) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
 ---
 
 # Install the plugins
@@ -16,8 +16,8 @@ Do not run `pi-roam restart` or `pi-roam stop`: that stops your own session. An 
 
 1. Make sure that your tools run on the machine of the Pi Roam server: `pi-roam status` must say `running`. If the server is not the default one, add `--pi <name>` or `--dir <path>` to each `pi-roam` command, also in the script below. `plugin check` is the exception: it does not accept them.
 2. Make sure that the version is 1.10.0 or later.
-3. Run `pi-roam plugin list`. If one of the six plugins is already on, do not install it again. If a different plugin does the same work (for example `vantuh.tags`), ask the user before you remove it.
-4. Plugins run code on the server. Tell the user what you will install, unless they already asked for all six.
+3. Run `pi-roam plugin list`. If one of the seven plugins is already on, do not install it again. If a different plugin does the same work (for example `vantuh.tags`), ask the user before you remove it.
+4. Plugins run code on the server. Tell the user what you will install, unless they already asked for all seven.
 
 ## Install
 
@@ -49,11 +49,19 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-automation"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-automation" --yes
 ```
 
+`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`. Review the new commits if the head is not `34b313e` (the reviewed commit), then run:
+
+```sh
+git clone https://github.com/PedroKlein/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
+pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
+pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
+```
+
 `plugins-src/` is not in git. Keep it: Pi Roam loads the plugins from there.
 
 ## Verify
 
-Run `pi-roam plugin list`. All six names must be `on`, without an error. If an installation failed, read the end of the log (`pi-roam paths` prints its path) and report the exact error. Do not try to repair the plugin without the approval of the user.
+Run `pi-roam plugin list`. All seven names must be `on`, without an error. If an installation failed, read the end of the log (`pi-roam paths` prints its path) and report the exact error. Do not try to repair the plugin without the approval of the user.
 
 Then tell the user:
 
@@ -63,4 +71,4 @@ Then tell the user:
 
 ## Update
 
-Run `git -C plugins-src/<repository> pull --ff-only` for each clone, then `pi-roam apply`. Review the new commits of `pi-roam-automation` before `apply`.
+Run `git -C plugins-src/<repository> pull --ff-only` for each clone, then `pi-roam apply`. Review the new commits of `pi-roam-automation` and `pi-roam-plugins-pedroklein` before `apply`.

@@ -66,3 +66,4 @@
 - 2026-12-28: Propose `session.tree` (pi-roam-directory, awesome-pi-roam-plugins) and `session.tags` (these two and awesome-pi-roam). Do not propose `session.alerts`: it is almost the same as `local.alerts`, which is already listed.
 - 2026-12-28: The maintainer of pi-roam-directory added `karce.homepage` and `session.alerts` without a pull request from us. Keep both. Correct only the category of `session.alerts`.
 - 2026-12-28: Install `badlogic.automation` (third party, MIT, commit `c670285`) from the clone `~/repos/pi-roam-automation`, for timed tasks of sessions. The code review found no network access, commands, file access or secrets.
+- 2026-12-28: Install `pedroklein.ask` (third party, MIT, commit `34b313e`) from the clone `~/repos/pi-roam-plugins-pedroklein`, folder `plugins/ask` only, for the questions of agents. The code review found no network access, commands or file access. Its "Explain" button uses the model of the session.

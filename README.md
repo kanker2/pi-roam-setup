@@ -12,6 +12,7 @@ This repository copies my Pi Roam setup to another server: the plugins and the k
 | `session.tags` | [pi-roam-session-tags](https://github.com/kanker2/pi-roam-session-tags) | Colour tags on sessions, shared by all users who can open the session. | MIT |
 | `session.tree` | [pi-roam-session-navigation](https://github.com/kanker2/pi-roam-session-navigation) | Tree of the branches of a session. | MIT |
 | `badlogic.automation` | [pi-roam-automation](https://github.com/badlogic/pi-roam-automation) (third party, not changed) | Wakes the agent of a session on a timer or one time. Needs Pi Roam 1.11.0 or later. | MIT |
+| `pedroklein.ask` | [pi-roam-plugins](https://github.com/PedroKlein/pi-roam-plugins) (folder `plugins/ask`, third party, not changed) | Agents ask questions with a form in the chat. | MIT |
 
 Each repository credits its original, if there is one.
 
