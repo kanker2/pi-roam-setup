@@ -64,3 +64,4 @@
 - 2026-12-27: `session.tree`: the default view is "Messages" (user and Pi), also after "Clear filters".
 - 2026-12-28: `session.tree`: the original now has the MIT license. Merge its two new commits (license, edit the current prompt) into `main` of our fork.
 - 2026-12-28: Propose `session.tree` (pi-roam-directory, awesome-pi-roam-plugins) and `session.tags` (these two and awesome-pi-roam). Do not propose `session.alerts`: it is almost the same as `local.alerts`, which is already listed.
+- 2026-12-28: The maintainer of pi-roam-directory added `karce.homepage` and `session.alerts` without a pull request from us. Keep both. Correct only the category of `session.alerts`.
