@@ -62,3 +62,5 @@
 - 2026-12-27: Add `AGENTS.md`, `DECISIONS.md` and `TODO.md` to the public repository, at the request of the user. The files are in `~/repos/pi-roam-setup`, and `~/Documents/pi-roam-setup` links to them. Remove the link `docs`: with it, the home page would show each task two times.
 - 2026-12-27: `session.tags`: the tag groups start folded, and a line separates them from the sessions below.
 - 2026-12-27: `session.tree`: the default view is "Messages" (user and Pi), also after "Clear filters".
+- 2026-12-28: `session.tree`: the original now has the MIT license. Merge its two new commits (license, edit the current prompt) into `main` of our fork.
+- 2026-12-28: Propose `session.tree` (pi-roam-directory, awesome-pi-roam-plugins) and `session.tags` (these two and awesome-pi-roam). Do not propose `session.alerts`: it is almost the same as `local.alerts`, which is already listed.
