@@ -87,3 +87,9 @@
 - 2026-12-29: `pedroklein.ask`: use our fork https://github.com/kanker2/pi-roam-plugins, branch `fix/ask-selectable-text` (`ce0f217`), so that the text of questions and answers can be copied. Pull request PedroKlein/pi-roam-plugins#92. Go back to upstream after the merge.
 - 2026-12-29: `session.tree` opens on the full tree, not the chat outline.
 - 2026-12-29: `session.outline` 0.2.0: a dot marks the turns where the agent asked something (orange: waiting, green: answered). It reads the request entries of Pi Roam, not a particular plugin. Tags of `session.tree` are not decided.
+- 2026-12-29: `session.tree` gives other plugins the labels in a read-only remote, `TreeLabels` (`session.tree.labels`), apart from `Tree`.
+- 2026-12-29: `session.tree`: each change gets its own branch with a descriptive name, from `main`. Do not reuse `feature/chat-outline`.
+- 2026-12-29: `session.tree`: other plugins mark entries with `EntryMarks`. The tree, not the plugin, shows a mark on the tips that follow its entry, and adds a switch for each kind of mark.
+- 2026-12-29: `session.tree`: a kind of mark may set `tipsOnly`; its marks then show on the tips only (side chats).
+- 2026-12-29: Branches of our plugin repositories: `dev` is what runs on `karcehl`, and `main` is the stable version that other servers install. The session "Plugins Pi Roam" updates `main` every 3 days, from 2027-01-01. Branches `fix/` and `feature/` start from `dev`, each in its own git worktree; the main folder stays on `dev`. This replaces the rule above that `session.tree` branches start from `main`. Exception: this repository has no `dev`; its changes go directly to `main`.
+- 2026-12-29: The explorer (`uesyn.explorer`) and the editor (`rcarmo.editor`) run on `karcehl` from local repositories that are not published. Do not add them to `README.md` or the install skill until they are published.
