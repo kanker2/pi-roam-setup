@@ -1,6 +1,6 @@
 ---
 name: install-pi-roam-plugins
-description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, session.tree-side-chat, badlogic.automation, pedroklein.ask, session.outline, rcarmo.subscriptions) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
+description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, session.tree-side-chat, badlogic.automation, pedroklein.ask, session.outline, model-provider.usage) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
 ---
 
 # Install the plugins
@@ -68,11 +68,11 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
 
-`rcarmo.subscriptions` comes from our fork. It reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its sidebar also shows what all stored sessions would cost at API list prices. Install it with `git:`, then turn it on (it is off by default):
+`model-provider.usage` comes from our fork of `rcarmo.subscriptions`. If `rcarmo.subscriptions` is installed, remove it first: `pi-roam plugin remove <its source in the plugin list>`. The plugin reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its sidebar also shows what all stored sessions would cost at API list prices. Install it with `git:`, then turn it on (it is off by default):
 
 ```sh
-pi-roam plugin install git:github.com/kanker2/pi-roam-subscriptions --yes
-pi-roam plugin on rcarmo.subscriptions
+pi-roam plugin install git:github.com/kanker2/pi-roam-usage --yes
+pi-roam plugin on model-provider.usage
 ```
 
 To get changes of the original, follow `UPDATE.md` in the fork. It uses `build-subscriptions.sh` of this folder.
@@ -92,6 +92,6 @@ Then tell the user:
 ## Update
 
 1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone.
-2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together.
+2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together. Then run `pi-roam plugin update git:github.com/kanker2/pi-roam-usage`.
 3. `pi-roam-automation` and `pi-roam-plugins-pedroklein` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user.
 4. Run `pi-roam apply`, then the steps of "Verify".
