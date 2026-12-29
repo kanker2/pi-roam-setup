@@ -11,6 +11,7 @@ This repository copies my Pi Roam setup to another server: the plugins and the k
 | `session.alerts` | [pi-roam-alerts](https://github.com/kanker2/pi-roam-alerts) (folder `plugin/`) | Web Push alerts. | MIT |
 | `session.tags` | [pi-roam-session-tags](https://github.com/kanker2/pi-roam-session-tags) | Colour tags on sessions, shared by all users who can open the session. | MIT |
 | `session.tree` | [pi-roam-session-navigation](https://github.com/kanker2/pi-roam-session-navigation) | Tree of the branches of a session. Based on [Alexander01998/pi-roam-tree](https://github.com/Alexander01998/pi-roam-tree); tree layout, entry menu and new session from [PedroKlein/pi-roam-plugins `plugins/tree`](https://github.com/PedroKlein/pi-roam-plugins/tree/main/plugins/tree). | MIT |
+| `session.tree-side-chat` | [pi-roam-tree-side-chat](https://github.com/kanker2/pi-roam-tree-side-chat) | Connects `session.tree` and `session.side-chat`: open a side chat from an entry of the tree, and make a branch from a side chat. Needs both, and Pi Roam 1.12.0 or later. | MIT |
 | `badlogic.automation` | [pi-roam-automation](https://github.com/badlogic/pi-roam-automation) (third party, not changed) | Wakes the agent of a session on a timer or one time. Needs Pi Roam 1.11.0 or later. | MIT |
 | `pedroklein.ask` | [pi-roam-plugins](https://github.com/PedroKlein/pi-roam-plugins) (folder `plugins/ask`, third party, not changed) | Agents ask questions with a form in the chat. | MIT |
 
@@ -22,7 +23,7 @@ Each repository credits its original, if there is one.
 
 ## Use on a new server
 
-You need Pi Roam 1.10.0 or later (1.11.0 or later for `badlogic.automation`), and `git`.
+You need Pi Roam 1.12.0 or later, `git` and `npm`.
 
 1. On the server, clone this repository:
 
@@ -35,4 +36,4 @@ You need Pi Roam 1.10.0 or later (1.11.0 or later for `badlogic.automation`), an
 4. Ask the agent to configure the shortcuts (skill `configure-pi-roam-shortcuts`).
 5. On each device that must receive alerts, go to **Your settings → Alerts → Turn on**.
 
-On 2026-12-27, all five plugins installed on empty servers with Pi Roam 1.10.0 and 1.12.0 (Linux).
+On 2026-12-29, all eight plugins installed on an empty server with Pi Roam 1.12.0 (Linux), without an SSH key or a GitHub account.
