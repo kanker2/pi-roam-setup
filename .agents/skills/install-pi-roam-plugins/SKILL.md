@@ -68,18 +68,14 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
 
-`rcarmo.subscriptions` is third-party code. It reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its folder imports `../../shared`, which Pi Roam refuses. Do not install the whole repository: build one folder at the reviewed commit `b0916c1`, then turn the plugin on (it is off by default):
+`rcarmo.subscriptions` comes from our fork. It reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its sidebar also shows what all stored sessions would cost at API list prices. Install it with `git:`, then turn it on (it is off by default):
 
 ```sh
-git clone https://github.com/rcarmo/pi-roam-plugins.git plugins-src/pi-roam-plugins-rcarmo
-git -C plugins-src/pi-roam-plugins-rcarmo checkout -q b0916c1
-.agents/skills/install-pi-roam-plugins/build-subscriptions.sh plugins-src/pi-roam-plugins-rcarmo "$PWD/plugins-src/pi-roam-subscriptions"
-pi-roam plugin check "$PWD/plugins-src/pi-roam-subscriptions"
-pi-roam plugin install "$PWD/plugins-src/pi-roam-subscriptions" --yes
+pi-roam plugin install git:github.com/kanker2/pi-roam-subscriptions --yes
 pi-roam plugin on rcarmo.subscriptions
 ```
 
-The script also applies our patch `api-cost.patch`: the sidebar shows what all stored sessions would cost at API list prices. It reads the session databases of Pi Roam. If the patch does not apply to a new commit, tell the user.
+To get changes of the original, follow `UPDATE.md` in the fork. It uses `build-subscriptions.sh` of this folder.
 
 `plugins-src/` is not in git. Keep it: Pi Roam loads the other plugins from there.
 
@@ -97,5 +93,5 @@ Then tell the user:
 
 1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone.
 2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together.
-3. `pi-roam-automation`, `pi-roam-plugins-pedroklein` and `pi-roam-plugins-rcarmo` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user. After a new commit of `pi-roam-plugins-rcarmo`, delete `plugins-src/pi-roam-subscriptions` and build it again.
+3. `pi-roam-automation` and `pi-roam-plugins-pedroklein` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user.
 4. Run `pi-roam apply`, then the steps of "Verify".

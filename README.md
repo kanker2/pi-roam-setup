@@ -15,7 +15,7 @@ This repository copies my Pi Roam setup to another server: the plugins and the k
 | `session.outline` | [pi-roam-session-outline](https://github.com/kanker2/pi-roam-session-outline) | One line per message of yours at the top right of the chat: hover or tap to read it, click or tap again to go to it. Reduced from the Conversation Navigator of [jerrywu001/pi-roam-plugins](https://github.com/jerrywu001/pi-roam-plugins). | MIT |
 | `badlogic.automation` | [pi-roam-automation](https://github.com/badlogic/pi-roam-automation) (third party, not changed) | Wakes the agent of a session on a timer or one time. Needs Pi Roam 1.11.0 or later. | MIT |
 | `pedroklein.ask` | [pi-roam-plugins](https://github.com/PedroKlein/pi-roam-plugins) (folder `plugins/ask`, third party, not changed) | Agents ask questions with a form in the chat. | MIT |
-| `rcarmo.subscriptions` | [pi-roam-plugins](https://github.com/rcarmo/pi-roam-plugins) (folder `plugins/subscriptions`, third party, built with `build-subscriptions.sh`) | Usage of each model provider in the sidebar: subscription windows (Anthropic, GitHub Copilot and more) and prepaid balances. Our patch `api-cost.patch` adds what all sessions would cost at API list prices. | MIT |
+| `rcarmo.subscriptions` | [pi-roam-subscriptions](https://github.com/kanker2/pi-roam-subscriptions) (our fork of [rcarmo/pi-roam-plugins](https://github.com/rcarmo/pi-roam-plugins), folder `plugins/subscriptions`) | Usage of each model provider in the sidebar: subscription windows (Anthropic, GitHub Copilot and more), prepaid balances, and what all sessions would cost at API list prices. | MIT |
 
 Each repository credits its original, if there is one.
 

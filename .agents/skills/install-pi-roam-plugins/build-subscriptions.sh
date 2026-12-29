@@ -14,4 +14,3 @@ rm -rf "$out"/test "$out"/shared/*/test "$out"/shared/*/preview "$out"/shared/*/
 cp "$src/LICENSE" "$out/"
 grep -rl '\.\./\.\./shared/' "$out" | xargs sed -i.bak 's#\.\./\.\./shared/#./shared/#g'
 find "$out" -name '*.bak' -delete
-patch -d "$out" -p1 -s < "$(dirname "$0")/api-cost.patch"
