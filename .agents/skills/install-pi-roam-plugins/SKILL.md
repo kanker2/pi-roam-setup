@@ -68,7 +68,7 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
 
-`model-provider.usage` comes from our fork of `rcarmo.subscriptions`. If `rcarmo.subscriptions` is installed, remove it first: `pi-roam plugin remove <its source in the plugin list>`. The plugin reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its sidebar also shows what all stored sessions would cost at API list prices. Install it with `git:`, then turn it on (it is off by default):
+`model-provider.usage` comes from our fork of `rcarmo.subscriptions`. If `rcarmo.subscriptions` is installed, remove it first: `pi-roam plugin remove <its source in the plugin list>`. Its one setting, **Show model usage in the sidebar**, does not move to the new id: each user who changed it must set it again. The provider sign-ins belong to Pi Roam and stay. The plugin reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its sidebar also shows what all stored sessions would cost at API list prices. Install it with `git:`, then turn it on (it is off by default):
 
 ```sh
 pi-roam plugin install git:github.com/kanker2/pi-roam-usage --yes
