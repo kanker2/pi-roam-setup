@@ -59,11 +59,11 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-automation"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-automation" --yes
 ```
 
-`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, from our fork at the reviewed commit `ce0f217` (the text of a question can be copied, upstream pull request #92):
+`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, from our fork at the reviewed commit `adbd8ae` (the text of a question can be copied, upstream pull request #92):
 
 ```sh
 git clone -b fix/ask-selectable-text https://github.com/kanker2/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
-git -C plugins-src/pi-roam-plugins-pedroklein checkout -q ce0f217
+git -C plugins-src/pi-roam-plugins-pedroklein checkout -q adbd8ae
 pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
@@ -94,4 +94,4 @@ Then tell the user:
 1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone.
 2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together. Then run `pi-roam plugin update git:github.com/kanker2/pi-roam-usage`.
 3. `pi-roam-automation` and `pi-roam-plugins-pedroklein` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user.
-4. Run `pi-roam apply`, then the steps of "Verify".
+4. Run `pi-roam apply`, then the steps of "Verify". If `apply` fails with `params/workspace: missing` (an update of `model-provider.usage` from 0.1.19 to 1.0.0 with a page open), run `pi-roam apply` again. A restart is not necessary.
