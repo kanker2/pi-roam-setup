@@ -1,6 +1,6 @@
 ---
 name: install-pi-roam-plugins
-description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, session.tree-side-chat, badlogic.automation, pedroklein.ask, wuchao.conversation-nav) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
+description: Install or update the plugins of this setup (karce.homepage, session.side-chat, session.alerts, session.tags, session.tree, session.tree-side-chat, badlogic.automation, pedroklein.ask, wuchao.conversation-nav, rcarmo.subscriptions) on the Pi Roam server of this machine. Use when the user asks to install, replicate or update the plugins of pi-roam-setup.
 ---
 
 # Install the plugins
@@ -17,8 +17,8 @@ Do not run `pi-roam restart` or `pi-roam stop`: that stops your own session. An 
 
 1. Make sure that your tools run on the machine of the Pi Roam server: `pi-roam status` must say `running`. If the server is not the default one, add `--pi <name>` or `--dir <path>` to each `pi-roam` command, also in the script below. `plugin check` is the exception: it does not accept them.
 2. Make sure that the version is 1.12.0 or later. `session.tree-side-chat` needs it. On an older version, update Pi Roam or leave that plugin out.
-3. Run `pi-roam plugin list`. If one of the nine plugins is already on, do not install it again. If a different plugin does the same work (for example `vantuh.tags`), ask the user before you remove it.
-4. Plugins run code on the server. Tell the user what you will install, unless they already asked for all nine.
+3. Run `pi-roam plugin list`. If one of the ten plugins is already on, do not install it again. If a different plugin does the same work (for example `vantuh.tags`), ask the user before you remove it.
+4. Plugins run code on the server. Tell the user what you will install, unless they already asked for all ten.
 
 ## Install
 
@@ -67,11 +67,22 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
 
+`rcarmo.subscriptions` is third-party code. It reads the provider credentials on the server, and it sends each one only to the usage API of its provider. Its folder imports `../../shared`, which Pi Roam refuses. Do not install the whole repository: build one folder at the reviewed commit `b0916c1`, then turn the plugin on (it is off by default):
+
+```sh
+git clone https://github.com/rcarmo/pi-roam-plugins.git plugins-src/pi-roam-plugins-rcarmo
+git -C plugins-src/pi-roam-plugins-rcarmo checkout -q b0916c1
+.agents/skills/install-pi-roam-plugins/build-subscriptions.sh plugins-src/pi-roam-plugins-rcarmo "$PWD/plugins-src/pi-roam-subscriptions"
+pi-roam plugin check "$PWD/plugins-src/pi-roam-subscriptions"
+pi-roam plugin install "$PWD/plugins-src/pi-roam-subscriptions" --yes
+pi-roam plugin on rcarmo.subscriptions
+```
+
 `plugins-src/` is not in git. Keep it: Pi Roam loads the other plugins from there.
 
 ## Verify
 
-Run `pi-roam plugin list`. All nine names must be `on`, without an error. If an installation failed, read the end of the log (`pi-roam paths` prints its path) and report the exact error. Do not try to repair the plugin without the approval of the user.
+Run `pi-roam plugin list`. All ten names must be `on`, without an error. If an installation failed, read the end of the log (`pi-roam paths` prints its path) and report the exact error. Do not try to repair the plugin without the approval of the user.
 
 Then tell the user:
 
@@ -83,5 +94,5 @@ Then tell the user:
 
 1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone.
 2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together.
-3. `pi-roam-automation` and `pi-roam-plugins-pedroklein` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user.
+3. `pi-roam-automation`, `pi-roam-plugins-pedroklein` and `pi-roam-plugins-rcarmo` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user. After a new commit of `pi-roam-plugins-rcarmo`, delete `plugins-src/pi-roam-subscriptions` and build it again.
 4. Run `pi-roam apply`, then the steps of "Verify".

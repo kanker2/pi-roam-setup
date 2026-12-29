@@ -15,6 +15,7 @@ This repository copies my Pi Roam setup to another server: the plugins and the k
 | `wuchao.conversation-nav` | [pi-roam-conversation-nav](https://github.com/kanker2/pi-roam-conversation-nav) (folder `packages/conversation-nav`, fork of [jerrywu001/pi-roam-plugins](https://github.com/jerrywu001/pi-roam-plugins)) | Timeline of the chat at the top right, with search, bookmarks and composer shortcuts. | MIT |
 | `badlogic.automation` | [pi-roam-automation](https://github.com/badlogic/pi-roam-automation) (third party, not changed) | Wakes the agent of a session on a timer or one time. Needs Pi Roam 1.11.0 or later. | MIT |
 | `pedroklein.ask` | [pi-roam-plugins](https://github.com/PedroKlein/pi-roam-plugins) (folder `plugins/ask`, third party, not changed) | Agents ask questions with a form in the chat. | MIT |
+| `rcarmo.subscriptions` | [pi-roam-plugins](https://github.com/rcarmo/pi-roam-plugins) (folder `plugins/subscriptions`, third party, built with `build-subscriptions.sh`) | Usage of each model provider in the sidebar: subscription windows (Anthropic, GitHub Copilot and more) and prepaid balances. | MIT |
 
 Each repository credits its original, if there is one.
 
@@ -37,4 +38,4 @@ You need Pi Roam 1.12.0 or later, `git` and `npm`.
 4. Ask the agent to configure the shortcuts (skill `configure-pi-roam-shortcuts`).
 5. On each device that must receive alerts, go to **Your settings → Alerts → Turn on**.
 
-On 2026-12-29, all nine plugins installed on an empty server with Pi Roam 1.12.0 (Linux), without an SSH key or a GitHub account.
+On 2026-12-29, the first nine plugins installed on an empty server with Pi Roam 1.12.0 (Linux), without an SSH key or a GitHub account.
