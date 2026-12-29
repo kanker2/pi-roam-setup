@@ -59,11 +59,11 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-automation"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-automation" --yes
 ```
 
-`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, at the reviewed commit `34b313e`:
+`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, from our fork at the reviewed commit `ce0f217` (the text of a question can be copied, upstream pull request #92):
 
 ```sh
-git clone https://github.com/PedroKlein/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
-git -C plugins-src/pi-roam-plugins-pedroklein checkout -q 34b313e
+git clone -b fix/ask-selectable-text https://github.com/kanker2/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
+git -C plugins-src/pi-roam-plugins-pedroklein checkout -q ce0f217
 pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
