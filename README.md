@@ -37,4 +37,4 @@ You need Pi Roam 1.12.0 or later, `git` and `npm`.
 4. Ask the agent to configure the shortcuts (skill `configure-pi-roam-shortcuts`).
 5. On each device that must receive alerts, go to **Your settings → Alerts → Turn on**.
 
-On 2026-12-29, all eight plugins installed on an empty server with Pi Roam 1.12.0 (Linux), without an SSH key or a GitHub account.
+On 2026-12-29, all nine plugins installed on an empty server with Pi Roam 1.12.0 (Linux), without an SSH key or a GitHub account.
