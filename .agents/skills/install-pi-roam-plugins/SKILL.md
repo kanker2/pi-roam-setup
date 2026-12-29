@@ -79,6 +79,8 @@ pi-roam plugin install "$PWD/plugins-src/pi-roam-subscriptions" --yes
 pi-roam plugin on rcarmo.subscriptions
 ```
 
+The script also applies our patch `api-cost.patch`: the sidebar shows what all stored sessions would cost at API list prices. It reads the session databases of Pi Roam. If the patch does not apply to a new commit, tell the user.
+
 `plugins-src/` is not in git. Keep it: Pi Roam loads the other plugins from there.
 
 ## Verify
