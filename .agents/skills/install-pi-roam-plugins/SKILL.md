@@ -42,7 +42,7 @@ do
 done
 ```
 
-Then install `session.tree-side-chat`. It connects `session.tree` and `session.side-chat`, and needs both. The server must have `npm`, and access to github.com and the npm registry:
+Then install `session.tree-side-chat`. It connects `session.tree` and `session.side-chat`, and needs both. The server must have `npm` in its `PATH`, and access to github.com and the npm registry:
 
 ```sh
 pi-roam plugin install git:github.com/kanker2/pi-roam-tree-side-chat --yes

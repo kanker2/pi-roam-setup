@@ -4,6 +4,7 @@
 	"pi.coding.hide-sidebar": { "add": ["mod+[Space] b"] },
 	"pi.coding.show-sidebar": { "add": ["mod+[Space] b"] },
 	"pi.coding.new-session": { "add": ["mod+n"] },
+	"pi.coding.open-inbox": { "add": ["mod+space i"] },
 	"pi.chrome.home": { "add": ["mod+space h"] },
 	"pi.terminals.new": { "remove": ["mod+shift+t"] },
 	"pi.layout.close": { "remove": ["mod+; w"], "add": ["mod+[Space] x"] },
