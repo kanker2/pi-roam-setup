@@ -7,7 +7,7 @@ src=$1 out=$2
 [ ! -e "$out" ] || { echo "$out exists" >&2; exit 1; }
 cp -r "$src/plugins/subscriptions" "$out"
 mkdir "$out/shared"
-for s in dom-observer loading-status pane-close pane-read-cache rail-slot send-to-agent; do
+for s in dom-observer draft-keys loading-status pane-close pane-read-cache rail-slot send-to-agent steward-contract.ts; do
 	cp -r "$src/shared/$s" "$out/shared/"
 done
 rm -rf "$out"/test "$out"/shared/*/test "$out"/shared/*/preview "$out"/shared/*/*.test.ts

@@ -59,11 +59,11 @@ pi-roam plugin check "$PWD/plugins-src/pi-roam-automation"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-automation" --yes
 ```
 
-`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, from our fork at the reviewed commit `adbd8ae` (the text of a question can be copied, upstream pull request #92):
+`pedroklein.ask` is third-party code in a repository with many plugins. Install only the folder `plugins/ask`, at the reviewed commit `769d439`:
 
 ```sh
-git clone -b fix/ask-selectable-text https://github.com/kanker2/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
-git -C plugins-src/pi-roam-plugins-pedroklein checkout -q adbd8ae
+git clone https://github.com/PedroKlein/pi-roam-plugins.git plugins-src/pi-roam-plugins-pedroklein
+git -C plugins-src/pi-roam-plugins-pedroklein checkout -q 769d439
 pi-roam plugin check "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask"
 pi-roam plugin install "$PWD/plugins-src/pi-roam-plugins-pedroklein/plugins/ask" --yes
 ```
@@ -91,7 +91,16 @@ Then tell the user:
 
 ## Update
 
-1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone.
+1. Run `git -C plugins-src/<repository> pull --ff-only` for each `kanker2` clone, but not for `pi-roam-plugins-pedroklein` (step 3).
 2. Run `pi-roam plugin update git:github.com/kanker2/pi-roam-tree-side-chat`. It uses fixed versions of the contracts of `session.tree` and `session.side-chat`: update the three together. Then run `pi-roam plugin update git:github.com/kanker2/pi-roam-usage`.
 3. `pi-roam-automation` and `pi-roam-plugins-pedroklein` stay at their reviewed commits. To update one, run `git fetch`, review the new commits, and check out the new commit only with the approval of the user.
+
+   Earlier versions of this skill cloned `pi-roam-plugins-pedroklein` from our fork. If its `origin` is `kanker2/pi-roam-plugins`, change it to the original. The folder stays the same, so do not install the plugin again:
+
+   ```sh
+   git -C plugins-src/pi-roam-plugins-pedroklein remote set-url origin https://github.com/PedroKlein/pi-roam-plugins.git
+   git -C plugins-src/pi-roam-plugins-pedroklein fetch -q origin
+   git -C plugins-src/pi-roam-plugins-pedroklein checkout -q 769d439
+   ```
+
 4. Run `pi-roam apply`, then the steps of "Verify". If `apply` fails with `params/workspace: missing` (an update of `model-provider.usage` from 0.1.19 to 1.0.0 with a page open), run `pi-roam apply` again. A restart is not necessary.
